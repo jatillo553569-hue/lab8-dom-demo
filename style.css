@@ -1,0 +1,373 @@
+/* 1. PAGE LAYOUT - Center content and proper spacing */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+    body {
+    /* Center the content */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    
+    /* Enhanced gradient background - Medium tones */
+    background: linear-gradient(135deg, #8b9dc3 0%, #a78bca 50%, #c895c5 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    
+  
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+    @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+    /* Container for all content */
+    body > * {
+    max-width: 600px;
+    width: 100%;
+}
+
+    /* Container border styling */
+    .container {
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+    /* 2. TYPOGRAPHY - Improve fonts and headings */
+    #title {
+    /* Font styling */
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    
+    /* Spacing */
+    margin-bottom: 30px;
+    padding: 0 20px;
+    
+    /* Visual enhancement */
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 255, 255, 0.2);
+    letter-spacing: 3px;
+    
+    /* Smooth appearance */
+    animation: fadeInDown 0.8s ease;
+}
+
+    keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    .description {
+
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #2d3748;
+    text-align: center;
+    
+    padding: 28px 35px;
+    margin-bottom: 40px;
+    
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    
+    animation: fadeIn 1s ease 0.3s both;
+}
+
+    @keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+    /* 3. INPUT FIELDS - Style text and number inputs */
+    input[type="text"],
+    input[type="number"] {
+        
+    /* Size and spacing */
+    width: 100%;
+    padding: 16px 22px;
+    margin: 14px 0;
+    
+    /* Border styling */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    
+    font-size: 16px;
+    font-family: inherit;
+    color: #2d3748;
+    
+    /* Background */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98));
+    backdrop-filter: blur(10px);
+    
+    /* Smooth transitions */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Subtle shadow */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+    /* Input focus effect - Enhanced */
+    input[type="text"]:focus, */
+    input[type="number"]:focus {
+    outline: none;
+    border-color: #667eea;
+    background: #ffffff;
+    box-shadow: 
+        0 0 0 4px rgba(102, 126, 234, 0.25),
+        0 8px 25px rgba(102, 126, 234, 0.3);
+    transform: translateY(-3px) scale(1.01);
+}
+
+    /* Placeholder styling */
+    input::placeholder {
+    color: #a0aec0;
+    font-style: italic;
+    font-weight: 300;
+}
+
+    /* 4. BUTTON DESIGN - Darker style and effects */
+    #btnClick {
+    /* Size and spacing */
+    width: 100%;
+    padding: 18px 36px;
+    margin-top: 25px;
+    margin-bottom: 35px;
+    
+    /* Border and background - Darker colors */
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    position: relative;
+    overflow: hidden;
+    
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+
+    cursor: pointer;
+    
+    box-shadow: 
+        0 8px 25px rgba(30, 41, 59, 0.5),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    /* Button shine effect */
+    #btnClick::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.6s;
+}
+
+    #btnClick:hover::before {
+    left: 100%;
+}
+
+    /* Button hover effect - Darker hover state */
+    #btnClick:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 15px 40px rgba(30, 41, 59, 0.7),
+        0 0 30px rgba(51, 65, 85, 0.5),
+        inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+    /* Button active state */
+    #btnClick:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        0 5px 20px rgba(30, 41, 59, 0.5),
+        inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+    /* 5. OUTPUT SECTION - Enhanced style */
+    #output {
+    /* Spacing and layout */
+    padding: 30px;
+    margin-top: 25px;
+    min-height: 140px;
+    
+    /* Background and borders */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    
+    /* Enhanced shadow */
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    
+    /* Backdrop effect */
+    backdrop-filter: blur(10px);
+}
+
+    /* Style all paragraphs in output */
+    #output p {
+    /* Spacing */
+    padding: 16px 20px;
+    margin: 14px 0;
+    
+    /* Typography */
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+    
+    /* Border and corners */
+    border-radius: 10px;
+    border-left: 5px solid currentColor;
+    
+    /* Background with gradient */
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+    
+    /* Shadow */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    
+    /* Animation */
+    animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    /* Enhanced slide-in animation */
+    keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    /* Color enhancement for output messages */
+    #output p[style*="green"] {
+    background: linear-gradient(90deg, rgba(72, 187, 120, 0.15), rgba(72, 187, 120, 0.05));
+}
+
+    #output p[style*="blue"] {
+    background: linear-gradient(90deg, rgba(66, 153, 225, 0.15), rgba(66, 153, 225, 0.05));
+}
+
+    #output p[style*="red"] {
+    background: linear-gradient(90deg, rgba(245, 101, 101, 0.15), rgba(245, 101, 101, 0.05));
+}
+
+    #output p[style*="purple"] {
+    background: linear-gradient(90deg, rgba(159, 122, 234, 0.15), rgba(159, 122, 234, 0.05));
+}
+
+    /* RESPONSIVE LAYOUT - Enhanced */
+    @media (max-width: 768px) {
+    #title {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+    }
+    
+    .description {
+        font-size: 1rem;
+        padding: 24px 28px;
+    }
+    
+    input[type="text"],
+    input[type="number"] {
+        font-size: 15px;
+        padding: 14px 18px;
+    }
+    
+    #btnClick {
+        font-size: 16px;
+        padding: 16px 30px;
+        letter-spacing: 1.5px;
+    }
+    
+    #output {
+        padding: 25px;
+    }
+    
+    #output p {
+        font-size: 15px;
+        padding: 14px 16px;
+    }
+}
+
+    @media (max-width: 480px) {
+    body {
+        padding: 25px 18px;
+    }
+    
+    #title {
+        font-size: 1.8rem;
+        letter-spacing: 1.5px;
+    }
+    
+    .description {
+        font-size: 0.95rem;
+        padding: 20px 24px;
+    }
+    
+    input[type="text"],
+    input[type="number"] {
+        padding: 12px 16px;
+    }
+    
+    #btnClick {
+        padding: 14px 26px;
+    }
+}
+
+    /* Smooth scroll behavior */
+    html {
+    scroll-behavior: smooth;
+}
+
+    /* Selection styling */
+    ::selection {
+    background: rgba(102, 126, 234, 0.3);
+    color: #2d3748;
+}
